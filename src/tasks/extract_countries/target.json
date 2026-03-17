@@ -1,0 +1,218 @@
+[
+  {
+    "name": "Austria",
+    "leaderName": "Karl Nehammer",
+    "leaderDOB": "October 18, 1972",
+    "leaderSO": "Katharina Nehammer",
+    "population": 9000000,
+    "area": 83879
+  },
+  {
+    "name": "Belgium",
+    "leaderName": "Alexander De Croo",
+    "leaderDOB": "November 03, 1975",
+    "leaderSO": "Annik Penders",
+    "population": 11600000,
+    "area": 30528
+  },
+  {
+    "name": "Bulgaria",
+    "leaderName": "Dimitar Glavchev",
+    "leaderDOB": "Unknown",
+    "leaderSO": "Unknown",
+    "population": 6900000,
+    "area": 110879
+  },
+  {
+    "name": "Croatia",
+    "leaderName": "Andrej Plenković",
+    "leaderDOB": "April 08, 1970",
+    "leaderSO": "Ana Maslać Plenković",
+    "population": 3900000,
+    "area": 56594
+  },
+  {
+    "name": "Cyprus",
+    "leaderName": "Nikos Christodoulides",
+    "leaderDOB": "December 06, 1973",
+    "leaderSO": "Philippa Karsera",
+    "population": 1200000,
+    "area": 9251
+  },
+  {
+    "name": "Czech Republic",
+    "leaderName": "Petr Fiala",
+    "leaderDOB": "September 01, 1964",
+    "leaderSO": "Jana Fialová",
+    "population": 10700000,
+    "area": 78866
+  },
+  {
+    "name": "Denmark",
+    "leaderName": "Mette Frederiksen",
+    "leaderDOB": "November 19, 1977",
+    "leaderSO": "Bo Tengberg",
+    "population": 5800000,
+    "area": 42933
+  },
+  {
+    "name": "Estonia",
+    "leaderName": "Kaja Kallas",
+    "leaderDOB": "June 18, 1977",
+    "leaderSO": "Arvo Hallik",
+    "population": 1300000,
+    "area": 45227
+  },
+  {
+    "name": "Finland",
+    "leaderName": "Petteri Orpo",
+    "leaderDOB": "November 03, 1969",
+    "leaderSO": "Niina Kanniainen",
+    "population": 5500000,
+    "area": 338145
+  },
+  {
+    "name": "France",
+    "leaderName": "Emmanuel Macron",
+    "leaderDOB": "December 21, 1977",
+    "leaderSO": "Brigitte Macron",
+    "population": 67000000,
+    "area": 551695
+  },
+  {
+    "name": "Germany",
+    "leaderName": "Olaf Scholz",
+    "leaderDOB": "June 14, 1958",
+    "leaderSO": "Britta Ernst",
+    "population": 83000000,
+    "area": 357022
+  },
+  {
+    "name": "Greece",
+    "leaderName": "Kyriakos Mitsotakis",
+    "leaderDOB": "March 04, 1968",
+    "leaderSO": "Mareva Grabowski-Mitsotakis",
+    "population": 10400000,
+    "area": 131957
+  },
+  {
+    "name": "Hungary",
+    "leaderName": "Viktor Orbán",
+    "leaderDOB": "May 31, 1963",
+    "leaderSO": "Anikó Lévai",
+    "population": 9600000,
+    "area": 93028
+  },
+  {
+    "name": "Ireland",
+    "leaderName": "Leo Varadkar",
+    "leaderDOB": "January 18, 1979",
+    "leaderSO": "Matthew Barrett",
+    "population": 5000000,
+    "area": 70273
+  },
+  {
+    "name": "Italy",
+    "leaderName": "Giorgia Meloni",
+    "leaderDOB": "January 15, 1977",
+    "leaderSO": "Andrea Giambruno",
+    "population": 60000000,
+    "area": 301340
+  },
+  {
+    "name": "Latvia",
+    "leaderName": "Evika Siliņa",
+    "leaderDOB": "August 15, 1975",
+    "leaderSO": "Jānis Siliņš",
+    "population": 1800000,
+    "area": 64589
+  },
+  {
+    "name": "Lithuania",
+    "leaderName": "Ingrida Šimonytė",
+    "leaderDOB": "November 15, 1974",
+    "leaderSO": "Unknown",
+    "population": 2800000,
+    "area": 65300
+  },
+  {
+    "name": "Luxembourg",
+    "leaderName": "Xavier Bettel",
+    "leaderDOB": "March 03, 1973",
+    "leaderSO": "Gauthier Destenay",
+    "population": 640000,
+    "area": 2586
+  },
+  {
+    "name": "Malta",
+    "leaderName": "Robert Abela",
+    "leaderDOB": "December 07, 1977",
+    "leaderSO": "Lydia Abela",
+    "population": 514000,
+    "area": 316
+  },
+  {
+    "name": "Netherlands",
+    "leaderName": "Mark Rutte",
+    "leaderDOB": "February 14, 1967",
+    "leaderSO": "Unknown",
+    "population": 17400000,
+    "area": 41543
+  },
+  {
+    "name": "Poland",
+    "leaderName": "Mateusz Morawiecki",
+    "leaderDOB": "June 20, 1968",
+    "leaderSO": "Iwona Morawiecka",
+    "population": 38000000,
+    "area": 312696
+  },
+  {
+    "name": "Portugal",
+    "leaderName": "António Costa",
+    "leaderDOB": "July 17, 1961",
+    "leaderSO": "Fernanda Maria Gonçalves Tadeu",
+    "population": 10000000,
+    "area": 92090
+  },
+  {
+    "name": "Romania",
+    "leaderName": "Klaus Iohannis",
+    "leaderDOB": "June 13, 1959",
+    "leaderSO": "Carmen Iohannis",
+    "population": 19000000,
+    "area": 238397
+  },
+  {
+    "name": "Slovakia",
+    "leaderName": "Robert Fico",
+    "leaderDOB": "September 15, 1964",
+    "leaderSO": "Svetlana Ficová",
+    "population": 5400000,
+    "area": 49035
+  },
+  {
+    "name": "Slovenia",
+    "leaderName": "Robert Golob",
+    "leaderDOB": "January 23, 1967",
+    "leaderSO": "Unknown",
+    "population": 2100000,
+    "area": 20273
+  },
+  {
+    "name": "Spain",
+    "leaderName": "Pedro Sánchez",
+    "leaderDOB": "February 29, 1972",
+    "leaderSO": "Begoña Gómez",
+    "population": 47000000,
+    "area": 505990
+  },
+  {
+    "name": "Sweden",
+    "leaderName": "Ulf Kristersson",
+    "leaderDOB": "December 29, 1963",
+    "leaderSO": "Birgitta Ed",
+    "population": 10400000,
+    "area": 450295
+  }
+]
