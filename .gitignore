@@ -1,4 +1,6 @@
 .DS_Store
+bun.lock
+package.json
 
 # Python
 __pycache__/

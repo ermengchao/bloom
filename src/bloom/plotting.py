@@ -61,9 +61,9 @@ def load_results(results_dir: Path) -> pd.DataFrame:
     return pd.concat(frames, ignore_index=True)
 
 
-def summarize_results(df: pd.DataFrame) -> pd.DataFrame:
+def summarize_results(df: pd.DataFrame, group_columns: list[str]) -> pd.DataFrame:
     summary = (
-        df.groupby(["experiment", "model"], dropna=False)
+        df.groupby(group_columns, dropna=False)
         .agg(
             runs=("target_format", "count"),
             success_rate=("success", "mean"),
@@ -76,20 +76,24 @@ def summarize_results(df: pd.DataFrame) -> pd.DataFrame:
 
     summary["success_rate"] = summary["success_rate"] * 100
     summary["correct_rate"] = summary["correct_rate"] * 100
-    return summary.sort_values(["experiment", "model"]).reset_index(drop=True)
+    return summary.sort_values(group_columns).reset_index(drop=True)
 
 
 def make_metric_figure(
     summary: pd.DataFrame,
     metric: str,
+    x_column: str,
+    color_column: str,
     title: str,
     yaxis_title: str,
+    legend_title: str,
+    show_legend: bool = True,
 ) -> Figure:
     fig = px.bar(
         summary,
-        x="experiment",
+        x=x_column,
         y=metric,
-        color="model",
+        color=color_column,
         barmode="group",
         hover_data={
             "runs": True,
@@ -97,17 +101,18 @@ def make_metric_figure(
             "correct_rate": ":.2f",
             "avg_response_time": ":.2f",
             "avg_total_tokens": ":.2f",
-            "experiment": True,
-            "model": True,
+            x_column: True,
+            color_column: True,
             metric: ":.2f",
         },
         title=title,
     )
     fig.update_traces(texttemplate="%{y:.2f}", textposition="outside")
     fig.update_layout(
-        xaxis_title="Experiment",
+        xaxis_title=x_column.replace("_", " ").title(),
         yaxis_title=yaxis_title,
-        legend_title_text="Model",
+        legend_title_text=legend_title,
+        showlegend=show_legend,
     )
     return fig
 
@@ -126,19 +131,41 @@ def build_dashboard(summary: pd.DataFrame) -> Figure:
     )
 
     figures = [
-        make_metric_figure(summary, "success_rate", "Success Rate", "Percent"),
-        make_metric_figure(summary, "correct_rate", "Correct Rate", "Percent"),
+        make_metric_figure(
+            summary,
+            "success_rate",
+            "experiment",
+            "model",
+            "Success Rate",
+            "Percent",
+            "Model",
+        ),
+        make_metric_figure(
+            summary,
+            "correct_rate",
+            "experiment",
+            "model",
+            "Correct Rate",
+            "Percent",
+            "Model",
+        ),
         make_metric_figure(
             summary,
             "avg_response_time",
+            "experiment",
+            "model",
             "Average Response Time",
             "Seconds",
+            "Model",
         ),
         make_metric_figure(
             summary,
             "avg_total_tokens",
+            "experiment",
+            "model",
             "Average Total Tokens",
             "Tokens",
+            "Model",
         ),
     ]
 
@@ -150,6 +177,78 @@ def build_dashboard(summary: pd.DataFrame) -> Figure:
 
     fig.update_layout(
         title="Bloom Experiment Results",
+        template="plotly_white",
+        height=900,
+        width=1400,
+        barmode="group",
+    )
+    return fig
+
+
+def build_run_dashboard(summary: pd.DataFrame, title: str) -> Figure:
+    fig = make_subplots(
+        rows=2,
+        cols=2,
+        subplot_titles=(
+            "Success Rate (%)",
+            "Correct Rate (%)",
+            "Avg Response Time (s)",
+            "Avg Total Tokens",
+        ),
+        specs=[[{"type": "xy"}, {"type": "xy"}], [{"type": "xy"}, {"type": "xy"}]],
+    )
+
+    figures = [
+        make_metric_figure(
+            summary,
+            "success_rate",
+            "target_format",
+            "target_format",
+            "Success Rate by Format",
+            "Percent",
+            "Target Format",
+            show_legend=False,
+        ),
+        make_metric_figure(
+            summary,
+            "correct_rate",
+            "target_format",
+            "target_format",
+            "Correct Rate by Format",
+            "Percent",
+            "Target Format",
+            show_legend=False,
+        ),
+        make_metric_figure(
+            summary,
+            "avg_response_time",
+            "target_format",
+            "target_format",
+            "Average Response Time by Format",
+            "Seconds",
+            "Target Format",
+            show_legend=False,
+        ),
+        make_metric_figure(
+            summary,
+            "avg_total_tokens",
+            "target_format",
+            "target_format",
+            "Average Total Tokens by Format",
+            "Tokens",
+            "Target Format",
+            show_legend=False,
+        ),
+    ]
+
+    for index, metric_fig in enumerate(figures, start=1):
+        row = 1 if index <= 2 else 2
+        col = 1 if index in {1, 3} else 2
+        for trace in metric_fig.data:
+            fig.add_trace(trace, row=row, col=col)
+
+    fig.update_layout(
+        title=title,
         template="plotly_white",
         height=900,
         width=1400,
@@ -170,7 +269,7 @@ def write_dashboard(fig: Figure, output_path: Path) -> Path:
 
 def run_plot(results_dir: Path, output_path: Path) -> Path:
     df = load_results(results_dir)
-    summary = summarize_results(df)
+    summary = summarize_results(df, ["experiment", "model"])
     fig = build_dashboard(summary)
     return write_dashboard(fig, output_path)
 
@@ -191,8 +290,11 @@ def run_plot_for_file(results_file: Path, output_path: Path) -> Path:
     df["success"] = df["success"].astype(str).str.lower().eq("true")
     df["correct"] = df["correct"].astype(str).str.lower().eq("true")
 
-    summary = summarize_results(df)
-    fig = build_dashboard(summary)
+    summary = summarize_results(df, ["target_format"])
+    task_id = str(df["task_id"].iloc[0])
+    experiment = str(df["experiment"].iloc[0])
+    model = str(df["model"].iloc[0])
+    fig = build_run_dashboard(summary, f"{task_id} - {experiment} - {model}")
     return write_dashboard(fig, output_path)
 
 
